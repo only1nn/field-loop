@@ -1,0 +1,918 @@
+{
+  "01-clean-cny": {
+    "extract": {
+      "fields": {
+        "bankName": {
+          "value": "工商银行",
+          "provenance": "开户银行：",
+          "confidence": 0.99
+        },
+        "accountName": {
+          "value": "张明",
+          "provenance": "账户户名：",
+          "confidence": 0.99
+        },
+        "accountNumber": {
+          "value": "6222001200010001",
+          "provenance": "账号：",
+          "confidence": 0.98
+        },
+        "currency": {
+          "value": "CNY",
+          "provenance": "币种：",
+          "confidence": 0.99
+        },
+        "periodStart": {
+          "value": "2026-01-01",
+          "provenance": "对账期间：",
+          "confidence": 0.97
+        },
+        "periodEnd": {
+          "value": "2026-01-31",
+          "provenance": "对账期间：",
+          "confidence": 0.97
+        },
+        "openingBalance": {
+          "value": "10000.00",
+          "provenance": "期初余额：",
+          "confidence": 0.98
+        },
+        "closingBalance": {
+          "value": "20419.50",
+          "provenance": "期末余额：",
+          "confidence": 0.97
+        },
+        "transactions": {
+          "value": [
+            {
+              "date": "2026-01-05",
+              "description": "工资",
+              "amount": "15000.00",
+              "balance": "25000.00"
+            },
+            {
+              "date": "2026-01-10",
+              "description": "房租",
+              "amount": "-4200.00",
+              "balance": "20800.00"
+            },
+            {
+              "date": "2026-01-15",
+              "description": "超市购物",
+              "amount": "-380.50",
+              "balance": "20419.50"
+            }
+          ],
+          "provenance": "交易明细：",
+          "confidence": 0.96
+        }
+      }
+    },
+    "repairs": []
+  },
+  "02-clean-usd": {
+    "extract": {
+      "fields": {
+        "bankName": {
+          "value": "中国银行",
+          "provenance": "开户银行：",
+          "confidence": 0.99
+        },
+        "accountName": {
+          "value": "Alice Chen",
+          "provenance": "账户户名：",
+          "confidence": 0.99
+        },
+        "accountNumber": {
+          "value": "6216610200010002",
+          "provenance": "账号：",
+          "confidence": 0.98
+        },
+        "currency": {
+          "value": "USD",
+          "provenance": "币种：",
+          "confidence": 0.99
+        },
+        "periodStart": {
+          "value": "2026-02-01",
+          "provenance": "对账期间：",
+          "confidence": 0.97
+        },
+        "periodEnd": {
+          "value": "2026-02-28",
+          "provenance": "对账期间：",
+          "confidence": 0.97
+        },
+        "openingBalance": {
+          "value": "1500.00",
+          "provenance": "期初余额：",
+          "confidence": 0.98
+        },
+        "closingBalance": {
+          "value": "2700.00",
+          "provenance": "期末余额：",
+          "confidence": 0.97
+        },
+        "transactions": {
+          "value": [
+            {
+              "date": "2026-02-03",
+              "description": "跨境汇款入账",
+              "amount": "2300.00",
+              "balance": "3800.00"
+            },
+            {
+              "date": "2026-02-11",
+              "description": "房租",
+              "amount": "-1100.00",
+              "balance": "2700.00"
+            }
+          ],
+          "provenance": "交易明细：",
+          "confidence": 0.96
+        }
+      }
+    },
+    "repairs": []
+  },
+  "03-missing-account-number": {
+    "extract": {
+      "fields": {
+        "bankName": {
+          "value": "招商银行",
+          "provenance": "开户银行：",
+          "confidence": 0.99
+        },
+        "accountName": {
+          "value": "李华",
+          "provenance": "账户户名：",
+          "confidence": 0.99
+        },
+        "accountNumber": {
+          "value": null,
+          "provenance": "",
+          "confidence": 0.0
+        },
+        "currency": {
+          "value": "CNY",
+          "provenance": "币种：",
+          "confidence": 0.99
+        },
+        "periodStart": {
+          "value": "2026-01-01",
+          "provenance": "对账期间：",
+          "confidence": 0.97
+        },
+        "periodEnd": {
+          "value": "2026-01-31",
+          "provenance": "对账期间：",
+          "confidence": 0.97
+        },
+        "openingBalance": {
+          "value": "5000.00",
+          "provenance": "期初余额：",
+          "confidence": 0.98
+        },
+        "closingBalance": {
+          "value": "6500.00",
+          "provenance": "期末余额：",
+          "confidence": 0.97
+        },
+        "transactions": {
+          "value": [
+            {
+              "date": "2026-01-08",
+              "description": "工资",
+              "amount": "2000.00",
+              "balance": "7000.00"
+            },
+            {
+              "date": "2026-01-18",
+              "description": "水电费",
+              "amount": "-500.00",
+              "balance": "6500.00"
+            }
+          ],
+          "provenance": "交易明细：",
+          "confidence": 0.96
+        }
+      }
+    },
+    "repairs": [
+      {
+        "fields": {
+          "accountNumber": {
+            "value": "6225880100010003",
+            "provenance": "账号：",
+            "confidence": 0.98
+          }
+        }
+      }
+    ]
+  },
+  "04-format-normalization": {
+    "extract": {
+      "fields": {
+        "bankName": {
+          "value": "建设银行",
+          "provenance": "开户银行：",
+          "confidence": 0.99
+        },
+        "accountName": {
+          "value": "王芳",
+          "provenance": "账户户名：",
+          "confidence": 0.99
+        },
+        "accountNumber": {
+          "value": "6217000100010004",
+          "provenance": "账号：",
+          "confidence": 0.98
+        },
+        "currency": {
+          "value": "cny",
+          "provenance": "币种：",
+          "confidence": 0.99
+        },
+        "periodStart": {
+          "value": "2026/03/01",
+          "provenance": "对账期间：",
+          "confidence": 0.97
+        },
+        "periodEnd": {
+          "value": "2026-03-31",
+          "provenance": "对账期间：",
+          "confidence": 0.97
+        },
+        "openingBalance": {
+          "value": "¥5,000.00",
+          "provenance": "期初余额：",
+          "confidence": 0.98
+        },
+        "closingBalance": {
+          "value": "5,400.50",
+          "provenance": "期末余额：",
+          "confidence": 0.97
+        },
+        "transactions": {
+          "value": [
+            {
+              "date": "2026-03-02",
+              "description": "ATM取现",
+              "amount": "-¥800.00",
+              "balance": "4,200.00"
+            },
+            {
+              "date": "2026-03-15",
+              "description": "转账收入",
+              "amount": "¥1,200.50",
+              "balance": "5,400.50"
+            }
+          ],
+          "provenance": "交易明细：",
+          "confidence": 0.96
+        }
+      }
+    },
+    "repairs": []
+  },
+  "05-closing-misread": {
+    "extract": {
+      "fields": {
+        "bankName": {
+          "value": "农业银行",
+          "provenance": "开户银行：",
+          "confidence": 0.99
+        },
+        "accountName": {
+          "value": "赵敏",
+          "provenance": "账户户名：",
+          "confidence": 0.99
+        },
+        "accountNumber": {
+          "value": "6228480100010005",
+          "provenance": "账号：",
+          "confidence": 0.98
+        },
+        "currency": {
+          "value": "CNY",
+          "provenance": "币种：",
+          "confidence": 0.99
+        },
+        "periodStart": {
+          "value": "2026-01-01",
+          "provenance": "对账期间：",
+          "confidence": 0.97
+        },
+        "periodEnd": {
+          "value": "2026-01-31",
+          "provenance": "对账期间：",
+          "confidence": 0.97
+        },
+        "openingBalance": {
+          "value": "8000.00",
+          "provenance": "期初余额：",
+          "confidence": 0.98
+        },
+        "closingBalance": {
+          "value": "8050.00",
+          "provenance": "期末余额：",
+          "confidence": 0.97
+        },
+        "transactions": {
+          "value": [
+            {
+              "date": "2026-01-06",
+              "description": "货款收入",
+              "amount": "3000.00",
+              "balance": "11000.00"
+            },
+            {
+              "date": "2026-01-20",
+              "description": "支付货款",
+              "amount": "-2500.00",
+              "balance": "8500.00"
+            }
+          ],
+          "provenance": "交易明细：",
+          "confidence": 0.96
+        }
+      }
+    },
+    "repairs": [
+      {
+        "fields": {
+          "closingBalance": {
+            "value": "8500.00",
+            "provenance": "期末余额：",
+            "confidence": 0.97
+          }
+        }
+      }
+    ]
+  },
+  "06-amount-misread": {
+    "extract": {
+      "fields": {
+        "bankName": {
+          "value": "中国银行",
+          "provenance": "开户银行：",
+          "confidence": 0.99
+        },
+        "accountName": {
+          "value": "陈晨",
+          "provenance": "账户户名：",
+          "confidence": 0.99
+        },
+        "accountNumber": {
+          "value": "6216610200010006",
+          "provenance": "账号：",
+          "confidence": 0.98
+        },
+        "currency": {
+          "value": "CNY",
+          "provenance": "币种：",
+          "confidence": 0.99
+        },
+        "periodStart": {
+          "value": "2026-02-01",
+          "provenance": "对账期间：",
+          "confidence": 0.97
+        },
+        "periodEnd": {
+          "value": "2026-02-28",
+          "provenance": "对账期间：",
+          "confidence": 0.97
+        },
+        "openingBalance": {
+          "value": "12000.00",
+          "provenance": "期初余额：",
+          "confidence": 0.98
+        },
+        "closingBalance": {
+          "value": "14200.00",
+          "provenance": "期末余额：",
+          "confidence": 0.97
+        },
+        "transactions": {
+          "value": [
+            {
+              "date": "2026-02-05",
+              "description": "服务费收入",
+              "amount": "4500.00",
+              "balance": "16500.00"
+            },
+            {
+              "date": "2026-02-18",
+              "description": "采购支出",
+              "amount": "-3200.00",
+              "balance": "14200.00"
+            }
+          ],
+          "provenance": "交易明细：",
+          "confidence": 0.96
+        }
+      }
+    },
+    "repairs": [
+      {
+        "fields": {
+          "transactions": {
+            "value": [
+              {
+                "date": "2026-02-05",
+                "description": "服务费收入",
+                "amount": "4500.00",
+                "balance": "16500.00"
+              },
+              {
+                "date": "2026-02-18",
+                "description": "采购支出",
+                "amount": "-2300.00",
+                "balance": "14200.00"
+              }
+            ],
+            "provenance": "交易明细：",
+            "confidence": 0.96
+          }
+        }
+      }
+    ]
+  },
+  "07-row-balance-misread": {
+    "extract": {
+      "fields": {
+        "bankName": {
+          "value": "招商银行",
+          "provenance": "开户银行：",
+          "confidence": 0.99
+        },
+        "accountName": {
+          "value": "刘洋",
+          "provenance": "账户户名：",
+          "confidence": 0.99
+        },
+        "accountNumber": {
+          "value": "6225880100010007",
+          "provenance": "账号：",
+          "confidence": 0.98
+        },
+        "currency": {
+          "value": "CNY",
+          "provenance": "币种：",
+          "confidence": 0.99
+        },
+        "periodStart": {
+          "value": "2026-03-01",
+          "provenance": "对账期间：",
+          "confidence": 0.97
+        },
+        "periodEnd": {
+          "value": "2026-03-31",
+          "provenance": "对账期间：",
+          "confidence": 0.97
+        },
+        "openingBalance": {
+          "value": "20000.00",
+          "provenance": "期初余额：",
+          "confidence": 0.98
+        },
+        "closingBalance": {
+          "value": "23849.80",
+          "provenance": "期末余额：",
+          "confidence": 0.97
+        },
+        "transactions": {
+          "value": [
+            {
+              "date": "2026-03-04",
+              "description": "工资",
+              "amount": "8000.00",
+              "balance": "28000.00"
+            },
+            {
+              "date": "2026-03-12",
+              "description": "房租",
+              "amount": "-3500.00",
+              "balance": "25200.00"
+            },
+            {
+              "date": "2026-03-25",
+              "description": "购物",
+              "amount": "-650.20",
+              "balance": "23849.80"
+            }
+          ],
+          "provenance": "交易明细：",
+          "confidence": 0.96
+        }
+      }
+    },
+    "repairs": [
+      {
+        "fields": {
+          "transactions": {
+            "value": [
+              {
+                "date": "2026-03-04",
+                "description": "工资",
+                "amount": "8000.00",
+                "balance": "28000.00"
+              },
+              {
+                "date": "2026-03-12",
+                "description": "房租",
+                "amount": "-3500.00",
+                "balance": "24500.00"
+              },
+              {
+                "date": "2026-03-25",
+                "description": "购物",
+                "amount": "-650.20",
+                "balance": "23849.80"
+              }
+            ],
+            "provenance": "交易明细：",
+            "confidence": 0.96
+          }
+        }
+      }
+    ]
+  },
+  "08-date-out-of-range": {
+    "extract": {
+      "fields": {
+        "bankName": {
+          "value": "交通银行",
+          "provenance": "开户银行：",
+          "confidence": 0.99
+        },
+        "accountName": {
+          "value": "周婷",
+          "provenance": "账户户名：",
+          "confidence": 0.99
+        },
+        "accountNumber": {
+          "value": "6222600100010008",
+          "provenance": "账号：",
+          "confidence": 0.98
+        },
+        "currency": {
+          "value": "CNY",
+          "provenance": "币种：",
+          "confidence": 0.99
+        },
+        "periodStart": {
+          "value": "2026-04-01",
+          "provenance": "对账期间：",
+          "confidence": 0.97
+        },
+        "periodEnd": {
+          "value": "2026-04-30",
+          "provenance": "对账期间：",
+          "confidence": 0.97
+        },
+        "openingBalance": {
+          "value": "7000.00",
+          "provenance": "期初余额：",
+          "confidence": 0.98
+        },
+        "closingBalance": {
+          "value": "6820.00",
+          "provenance": "期末余额：",
+          "confidence": 0.97
+        },
+        "transactions": {
+          "value": [
+            {
+              "date": "2026-04-08",
+              "description": "消费",
+              "amount": "-300.00",
+              "balance": "6700.00"
+            },
+            {
+              "date": "2026-05-02",
+              "description": "退款",
+              "amount": "120.00",
+              "balance": "6820.00"
+            }
+          ],
+          "provenance": "交易明细：",
+          "confidence": 0.96
+        }
+      }
+    },
+    "repairs": [
+      {
+        "fields": {
+          "transactions": {
+            "value": [
+              {
+                "date": "2026-04-08",
+                "description": "消费",
+                "amount": "-300.00",
+                "balance": "6700.00"
+              },
+              {
+                "date": "2026-04-12",
+                "description": "退款",
+                "amount": "120.00",
+                "balance": "6820.00"
+              }
+            ],
+            "provenance": "交易明细：",
+            "confidence": 0.96
+          }
+        }
+      }
+    ]
+  },
+  "09-date-order-invalid": {
+    "extract": {
+      "fields": {
+        "bankName": {
+          "value": "工商银行",
+          "provenance": "开户银行：",
+          "confidence": 0.99
+        },
+        "accountName": {
+          "value": "孙磊",
+          "provenance": "账户户名：",
+          "confidence": 0.99
+        },
+        "accountNumber": {
+          "value": "6222001200010009",
+          "provenance": "账号：",
+          "confidence": 0.98
+        },
+        "currency": {
+          "value": "CNY",
+          "provenance": "币种：",
+          "confidence": 0.99
+        },
+        "periodStart": {
+          "value": "2026-05-01",
+          "provenance": "对账期间：",
+          "confidence": 0.97
+        },
+        "periodEnd": {
+          "value": "2026-05-31",
+          "provenance": "对账期间：",
+          "confidence": 0.97
+        },
+        "openingBalance": {
+          "value": "3000.00",
+          "provenance": "期初余额：",
+          "confidence": 0.98
+        },
+        "closingBalance": {
+          "value": "3420.00",
+          "provenance": "期末余额：",
+          "confidence": 0.97
+        },
+        "transactions": {
+          "value": [
+            {
+              "date": "2026-05-10",
+              "description": "报销",
+              "amount": "600.00",
+              "balance": "3600.00"
+            },
+            {
+              "date": "2026-05-05",
+              "description": "餐饮",
+              "amount": "-180.00",
+              "balance": "3420.00"
+            }
+          ],
+          "provenance": "交易明细：",
+          "confidence": 0.96
+        }
+      }
+    },
+    "repairs": [
+      {
+        "fields": {
+          "transactions": {
+            "value": [
+              {
+                "date": "2026-05-05",
+                "description": "报销",
+                "amount": "600.00",
+                "balance": "3600.00"
+              },
+              {
+                "date": "2026-05-10",
+                "description": "餐饮",
+                "amount": "-180.00",
+                "balance": "3420.00"
+              }
+            ],
+            "provenance": "交易明细：",
+            "confidence": 0.96
+          }
+        }
+      }
+    ]
+  },
+  "10-zero-transactions": {
+    "extract": {
+      "fields": {
+        "bankName": {
+          "value": "建设银行",
+          "provenance": "开户银行：",
+          "confidence": 0.99
+        },
+        "accountName": {
+          "value": "钱峰",
+          "provenance": "账户户名：",
+          "confidence": 0.99
+        },
+        "accountNumber": {
+          "value": "6217000100010010",
+          "provenance": "账号：",
+          "confidence": 0.98
+        },
+        "currency": {
+          "value": "CNY",
+          "provenance": "币种：",
+          "confidence": 0.99
+        },
+        "periodStart": {
+          "value": "2026-06-01",
+          "provenance": "对账期间：",
+          "confidence": 0.97
+        },
+        "periodEnd": {
+          "value": "2026-06-30",
+          "provenance": "对账期间：",
+          "confidence": 0.97
+        },
+        "openingBalance": {
+          "value": "1000.00",
+          "provenance": "期初余额：",
+          "confidence": 0.98
+        },
+        "closingBalance": {
+          "value": "1000.00",
+          "provenance": "期末余额：",
+          "confidence": 0.97
+        },
+        "transactions": {
+          "value": [],
+          "provenance": "交易明细：",
+          "confidence": 0.96
+        }
+      }
+    },
+    "repairs": []
+  },
+  "11-large-amount": {
+    "extract": {
+      "fields": {
+        "bankName": {
+          "value": "工商银行",
+          "provenance": "开户银行：",
+          "confidence": 0.99
+        },
+        "accountName": {
+          "value": "李娜",
+          "provenance": "账户户名：",
+          "confidence": 0.99
+        },
+        "accountNumber": {
+          "value": "6222001200010011",
+          "provenance": "账号：",
+          "confidence": 0.98
+        },
+        "currency": {
+          "value": "CNY",
+          "provenance": "币种：",
+          "confidence": 0.99
+        },
+        "periodStart": {
+          "value": "2026-07-01",
+          "provenance": "对账期间：",
+          "confidence": 0.97
+        },
+        "periodEnd": {
+          "value": "2026-07-31",
+          "provenance": "对账期间：",
+          "confidence": 0.97
+        },
+        "openingBalance": {
+          "value": "1234567.89",
+          "provenance": "期初余额：",
+          "confidence": 0.98
+        },
+        "closingBalance": {
+          "value": "2345679.00",
+          "provenance": "期末余额：",
+          "confidence": 0.97
+        },
+        "transactions": {
+          "value": [
+            {
+              "date": "2026-07-02",
+              "description": "大额收入",
+              "amount": "9876543.21",
+              "balance": "11111111.10"
+            },
+            {
+              "date": "2026-07-19",
+              "description": "大额支出",
+              "amount": "-8765432.10",
+              "balance": "2345679.00"
+            }
+          ],
+          "provenance": "交易明细：",
+          "confidence": 0.96
+        }
+      }
+    },
+    "repairs": []
+  },
+  "12-multi-round-repair": {
+    "extract": {
+      "fields": {
+        "bankName": {
+          "value": null,
+          "provenance": "",
+          "confidence": 0.0
+        },
+        "accountName": {
+          "value": "吴磊",
+          "provenance": "账户户名：",
+          "confidence": 0.99
+        },
+        "accountNumber": {
+          "value": "6228480100010012",
+          "provenance": "账号：",
+          "confidence": 0.98
+        },
+        "currency": {
+          "value": "RMB",
+          "provenance": "币种：",
+          "confidence": 0.99
+        },
+        "periodStart": {
+          "value": "2026-08-01",
+          "provenance": "对账期间：",
+          "confidence": 0.97
+        },
+        "periodEnd": {
+          "value": "2026-08-31",
+          "provenance": "对账期间：",
+          "confidence": 0.97
+        },
+        "openingBalance": {
+          "value": "4000.00",
+          "provenance": "期初余额：",
+          "confidence": 0.98
+        },
+        "closingBalance": {
+          "value": "5300.00",
+          "provenance": "期末余额：",
+          "confidence": 0.97
+        },
+        "transactions": {
+          "value": [
+            {
+              "date": "2026-08-03",
+              "description": "客户付款",
+              "amount": "1500.00",
+              "balance": "5500.00"
+            },
+            {
+              "date": "2026-08-16",
+              "description": "软件订阅",
+              "amount": "-200.00",
+              "balance": "5300.00"
+            }
+          ],
+          "provenance": "交易明细：",
+          "confidence": 0.96
+        }
+      }
+    },
+    "repairs": [
+      {
+        "fields": {
+          "bankName": {
+            "value": "农业银行",
+            "provenance": "开户银行：",
+            "confidence": 0.99
+          }
+        }
+      },
+      {
+        "fields": {
+          "currency": {
+            "value": "USD",
+            "provenance": "币种：",
+            "confidence": 0.99
+          }
+        }
+      }
+    ]
+  }
+}

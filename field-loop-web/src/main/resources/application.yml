@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: field-loop-web
+  profiles:
+    default: local
+  sql:
+    init:
+      mode: never
+  servlet:
+    multipart:
+      max-file-size: 512KB
+      max-request-size: 1MB
+  web:
+    resources:
+      cache:
+        period: 0
+
+server:
+  port: ${FIELD_LOOP_PORT:8080}
+
+field-loop:
+  max-repair-attempts: 2
+  persistence: ${FIELD_LOOP_PERSISTENCE:memory}
+  # 真实 Key 请写入未跟踪的 application-local.yml（模板见项目根 application-local.yml.example），不要写在这里
+  live:
+    api-key: ${FIELD_LOOP_LIVE_API_KEY:}
+    base-url: ${FIELD_LOOP_LIVE_BASE_URL:}
+    model: ${FIELD_LOOP_LIVE_MODEL:}
+  db:
+    url: ${FIELD_LOOP_DB_URL:}
+    username: ${FIELD_LOOP_DB_USERNAME:}
+    password: ${FIELD_LOOP_DB_PASSWORD:}

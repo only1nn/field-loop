@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>field-loop · 银行对账单结构化抽取</title>
+    <meta name="description" content="field-loop：字段级抽取、确定性校验、定向修复与可回放审计的银行对账单结构化抽取工作台。">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="topbar">
+    <div class="topbar-inner">
+        <a class="brand" href="#/workbench" aria-label="field-loop 工作台">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="4" width="12" height="12" rx="2.5"></rect>
+                    <path d="m8.4 10 2.2 2.2 4.4-4.6"></path>
+                    <path d="M19 10.5v4a4.5 4.5 0 0 1-4.5 4.5H10"></path>
+                </svg>
+            </span>
+            <span class="brand-copy">
+                <span class="brand-name">field-loop</span>
+                <span class="brand-tag">对账单抽取 · 可验证</span>
+            </span>
+        </a>
+        <nav class="nav" aria-label="主导航">
+            <a class="nav-link" href="#/workbench" data-nav="workbench">工作台</a>
+            <a class="nav-link" href="#/history" data-nav="history">历史记录</a>
+        </nav>
+        <span class="topbar-meta" title="技术栈">Java 21 · Spring Boot 4</span>
+    </div>
+</header>
+
+<main class="shell" id="main" tabindex="-1">
+    <!-- ============================ 工作台 ============================ -->
+    <section class="view" id="view-workbench" aria-labelledby="workbench-title">
+        <div class="hero">
+            <div class="hero-copy">
+                <p class="kicker">Bank statement · structured extraction</p>
+                <h1 class="hero-title" id="workbench-title"><span class="hero-line">把对账单读准，</span><span class="hero-line hl">让每个字段都有依据。</span></h1>
+                <p class="hero-lead">field-loop 不只让模型输出 JSON：它逐字段记录来源，用确定性规则校验，并只修复真正出错的字段。每一次运行，都留下可回放的完整记录。</p>
+                <ul class="flow-line" aria-label="处理流程">
+                    <li>字段级抽取</li>
+                    <li>三层校验</li>
+                    <li>定向修复</li>
+                    <li>结果留痕</li>
+                </ul>
+            </div>
+            <div class="hero-slip" aria-hidden="true">
+                <div class="slip-head">
+                    <span>RELIABILITY RECEIPT</span>
+                    <span>NO. 001</span>
+                </div>
+                <div class="slip-row"><span>字段来源</span><span>逐项记录</span></div>
+                <div class="slip-row"><span>规则校验</span><span>确定性执行</span></div>
+                <div class="slip-row"><span>修复过程</span><span>只动失败字段</span></div>
+                <div class="slip-row"><span>历史记录</span><span>可回放审计</span></div>
+                <div class="slip-foot">
+                    <span class="slip-stamp">可追溯</span>
+                    <span>MODEL EXTRACTS · RULES DECIDE</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="work-grid">
+            <form class="panel input-panel" id="extract-form" novalidate>
+                <div class="panel-head">
+                    <div>
+                        <p class="panel-kicker">输入</p>
+                        <h2>选择一份文档，开始可追溯的抽取</h2>
+                    </div>
+                    <div class="segmented" role="radiogroup" aria-label="抽取模式">
+                        <button type="button" class="seg-btn" role="radio" aria-checked="true" data-mode="replay">离线回放</button>
+                        <button type="button" class="seg-btn" role="radio" aria-checked="false" data-mode="live" tabindex="-1">真实模型</button>
+                    </div>
+                </div>
+                <p class="mode-hint" id="mode-hint" aria-live="polite"></p>
+
+                <div class="tabs" role="tablist" aria-label="输入方式">
+                    <button type="button" class="tab" id="tab-paste" role="tab" aria-selected="true" aria-controls="panel-paste" data-tab="paste">粘贴文本</button>
+                    <button type="button" class="tab" id="tab-file" role="tab" aria-selected="false" aria-controls="panel-file" data-tab="file" tabindex="-1">上传文件</button>
+                </div>
+
+                <div class="tab-panel" id="panel-paste" role="tabpanel" aria-labelledby="tab-paste">
+                    <div class="editor-wrap">
+                        <textarea class="editor" id="doc-text" placeholder="在此粘贴银行对账单文本，或从下方载入一份内置合成样例…" spellcheck="false" autocomplete="off" aria-label="对账单文本"></textarea>
+                        <div class="editor-foot">
+                            <span class="hint">文本内容仅用于本次抽取与留痕</span>
+                            <span class="counter" id="char-count">0 字符</span>
+                        </div>
+                    </div>
+                    <div class="editor-tools">
+                        <button type="button" class="text-btn" id="clear-text">清空文本</button>
+                    </div>
+                </div>
+
+                <div class="tab-panel" id="panel-file" role="tabpanel" aria-labelledby="tab-file" hidden>
+                    <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-describedby="file-hint">
+                        <input type="file" id="file-input" accept=".txt,.md,text/plain,text/markdown" hidden>
+                        <span class="drop-icon" aria-hidden="true">↑</span>
+                        <div>
+                            <strong>拖拽文件到这里，或点击选择</strong>
+                            <p id="file-hint">支持 .txt / .md，UTF-8 编码，最大 512 KB</p>
+                        </div>
+                    </div>
+                    <div class="file-chip" id="file-chip" hidden>
+                        <span class="file-chip-name" id="file-name"></span>
+                        <span class="file-chip-meta" id="file-meta"></span>
+                        <button type="button" class="text-btn" id="remove-file">移除</button>
+                    </div>
+                </div>
+
+                <div class="sample-bar">
+                    <label class="sample-label" for="sample-select">或载入内置样例</label>
+                    <div class="sample-controls">
+                        <select class="select" id="sample-select" disabled>
+                            <option value="">正在读取样例…</option>
+                        </select>
+                        <button type="button" class="btn btn-ghost" id="load-sample" disabled>载入样例</button>
+                    </div>
+                    <p class="hint sample-hint" id="sample-hint">样例均为合成数据；回放模式仅支持内置样例原文。</p>
+                </div>
+
+                <div class="form-error" id="form-error" role="alert" hidden></div>
+
+                <div class="form-actions">
+                    <p class="hint">提交后会保存文档原文、校验报告与修复审计。</p>
+                    <button type="submit" class="btn btn-primary" id="submit-btn">
+                        <span class="btn-label">开始抽取</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14"></path>
+                            <path d="m13 6 6 6-6 6"></path>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+
+            <aside class="side-stack" aria-label="处理说明与内置规则">
+                <section class="process-card">
+                    <p class="panel-kicker light">How it works</p>
+                    <h2>一次抽取，四步闭环</h2>
+                    <ol class="process-list">
+                        <li>
+                            <span class="process-dot" aria-hidden="true"></span>
+                            <div>
+                                <h3>字段级抽取</h3>
+                                <p>模型输出每个字段的终值、原始值与原文出处，不做校验。</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="process-dot" aria-hidden="true"></span>
+                            <div>
+                                <h3>确定性校验</h3>
+                                <p>格式、结构、跨字段业务规则依次执行，只有阻塞问题阻止通过。</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="process-dot accent" aria-hidden="true"></span>
+                            <div>
+                                <h3>定向修复</h3>
+                                <p>只重抽校验失败的字段，其余字段保持不变，每轮前后值完整留痕。</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="process-dot" aria-hidden="true"></span>
+                            <div>
+                                <h3>结果留痕</h3>
+                                <p>最终状态、字段对照、校验报告与修复审计一并保存，可随时回看。</p>
+                            </div>
+                        </li>
+                    </ol>
+                    <p class="process-foot">模型只负责抽取；校验与修复策略是确定性代码，可以单独测试、离线重复。</p>
+                </section>
+
+                <section class="panel rules-card">
+                    <div class="panel-head">
+                        <div>
+                            <p class="panel-kicker">Checks</p>
+                            <h2>内置校验规则</h2>
+                        </div>
+                        <code class="schema-tag">bank-statement v1.0</code>
+                    </div>
+                    <ul class="rule-list">
+                        <li>
+                            <code>R-SUM-001</code>
+                            <p>期末余额 = 期初余额 + 各笔交易金额合计</p>
+                        </li>
+                        <li>
+                            <code>R-LINE-001</code>
+                            <p>逐笔余额 = 期初余额 + 截至该笔的累计交易金额</p>
+                        </li>
+                        <li>
+                            <code>R-DATE-001</code>
+                            <p>交易日期在账期内，且按时间顺序排列</p>
+                        </li>
+                    </ul>
+                    <p class="rules-foot">金额以 <code>BigDecimal</code> 精确计算。规则只读，不会改写模型输出。</p>
+                </section>
+            </aside>
+        </div>
+    </section>
+
+    <!-- ============================ 历史记录 ============================ -->
+    <section class="view" id="view-history" aria-labelledby="history-title" hidden>
+        <div class="page-head">
+            <div>
+                <p class="kicker">Audit trail</p>
+                <h1 class="page-title" id="history-title">历史记录</h1>
+                <p class="page-lead">已保存的每一次抽取：文档、模式、最终状态与耗时。</p>
+            </div>
+            <button type="button" class="btn btn-ghost" id="history-refresh">
+                <svg class="refresh-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 11a8 8 0 0 0-14.9-3"></path>
+                    <path d="M4 4v4h4"></path>
+                    <path d="M4 13a8 8 0 0 0 14.9 3"></path>
+                    <path d="M20 20v-4h-4"></path>
+                </svg>
+                刷新
+            </button>
+        </div>
+
+        <div class="form-error big-error" id="history-error" role="alert" hidden></div>
+
+        <div class="panel table-panel" id="history-table-panel">
+            <div class="table-wrap">
+                <table class="data-table" id="history-table">
+                    <thead>
+                    <tr>
+                        <th scope="col">文档</th>
+                        <th scope="col">状态</th>
+                        <th scope="col">模式</th>
+                        <th scope="col">耗时</th>
+                        <th scope="col">时间</th>
+                        <th scope="col" class="col-action">操作</th>
+                    </tr>
+                    </thead>
+                    <tbody id="history-body"></tbody>
+                </table>
+            </div>
+            <div class="pagination">
+                <span class="pagination-info" id="history-page-info">—</span>
+                <div class="pagination-btns">
+                    <button type="button" class="btn btn-ghost" id="history-prev" disabled>上一页</button>
+                    <button type="button" class="btn btn-ghost" id="history-next" disabled>下一页</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel empty-panel" id="history-empty" hidden>
+            <span class="empty-glyph" aria-hidden="true">∅</span>
+            <h2>还没有抽取记录</h2>
+            <p>到工作台粘贴一份对账单，或载入内置合成样例，跑出第一条可追溯的运行记录。</p>
+            <a class="btn btn-primary" href="#/workbench">去工作台</a>
+        </div>
+    </section>
+
+    <!-- ============================ 抽取详情 ============================ -->
+    <section class="view" id="view-detail" aria-labelledby="detail-title" hidden>
+        <a class="back-link" href="#/history">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5"></path>
+                <path d="m11 18-6-6 6-6"></path>
+            </svg>
+            返回历史记录
+        </a>
+
+        <div class="panel loading-panel" id="detail-loading" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            正在读取抽取记录…
+        </div>
+
+        <div class="form-error big-error detail-error" id="detail-error" role="alert" hidden>
+            <p id="detail-error-text"></p>
+            <div class="error-actions">
+                <button type="button" class="btn btn-ghost" id="detail-retry">重新加载</button>
+                <a class="btn btn-ghost" href="#/history">返回历史记录</a>
+            </div>
+        </div>
+
+        <div id="detail-content" hidden></div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <span>field-loop v0.1.0-SNAPSHOT</span>
+    <span>模型负责抽取 · 确定性规则负责校验 · 定向修复留下审计</span>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "datasetId": "bank-statement-v1",
+  "schemaId": "bank-statement",
+  "schemaVersion": "1.0",
+  "description": "12 份合成银行对账单：覆盖干净样本、格式归一、缺失/汇总/逐笔余额/越界/顺序/多轮修复、空交易与多笔大额。全部为合成数据。"
+}

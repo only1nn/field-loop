@@ -1,0 +1,70 @@
+# ===== 构建产物（Maven / Java）=====
+target/
+out/
+build/
+bin/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.hprof
+*.exec
+dependency-reduced-pom.xml
+.flattened-pom.xml
+*.versionsBackup
+
+# ===== IDE / 本地编辑器 =====
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+*.code-workspace
+
+# ===== 本地配置与密钥（真实值一律不提交）=====
+.env
+.env.*
+!.env.example
+*.local
+application-local.yml
+application-local.yaml
+application-local.properties
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.truststore
+
+# ===== 可提交的占位模板（不含真实值）=====
+!application-local.yml.example
+
+# ===== 日志、临时文件、崩溃转储 =====
+logs/
+log/
+*.log
+*.log.*
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+hs_err_pid*
+replay_pid*
+
+# ===== 操作系统 =====
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ===== 内部文档（不纳入开源版本库）=====
+docs/proposals/

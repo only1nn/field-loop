@@ -1,0 +1,15 @@
+{
+  "minFinalMicroF1": 0.95,
+  "minFinalMacroF1": 0.95,
+  "minExactMatchRate": 0.9,
+  "minRepairSuccessRate": 0.5,
+  "maxBlockingEscapeRate": 0.0,
+  "maxRepairAttempts": 2,
+  "maxIssueLabelMismatches": 0,
+  "baseline": {
+    "finalMicroF1": 1.0,
+    "exactMatchRate": 1.0
+  },
+  "maxF1Drop": 0.02,
+  "maxExactMatchDrop": 0.05
+}
