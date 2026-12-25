@@ -1,0 +1,12 @@
+# 复制本文件到 field-loop-web/src/main/resources/application-local.yml，再填入真实值后重启应用。
+# application-local.yml 已被 .gitignore 忽略，不会提交；请勿把真实 API Key 写入本模板或 application.yml。
+field-loop:
+  live:
+    # 必填：在这里填写你的模型 API Key
+    api-key: ""
+    # 选填：OpenAI 兼容 API 地址（含 /v1），必须与 Key 所属服务商及模型匹配
+    # DeepSeek 示例：https://api.deepseek.com/v1；OpenAI 示例：https://api.openai.com/v1
+    base-url: https://api.deepseek.com/v1
+    # 选填：模型名称
+    # DeepSeek 示例：deepseek-flash；OpenAI 示例：gpt-4o-mini
+    model: deepseek-flash
